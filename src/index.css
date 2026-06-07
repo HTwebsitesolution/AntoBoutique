@@ -532,6 +532,8 @@ body {
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.8s ease;
+  overflow: hidden;
+  border-radius: 2px;
 }
 
 .hero-model-wrap.hero-model-ready {
@@ -551,10 +553,9 @@ body {
   filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.45));
 }
 
-/* Fallback when browser uses MP4 (no alpha channel) */
-.hero-model-blend .hero-model-video {
-  mix-blend-mode: multiply;
-  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.45)) contrast(1.05);
+.hero-model-wrap.hero-model-fallback .hero-model-video {
+  object-fit: cover;
+  object-position: center center;
 }
 
 .hero-content {
