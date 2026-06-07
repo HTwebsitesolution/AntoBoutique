@@ -125,6 +125,7 @@ body {
   --py: 0px;
   --mx: 50%;
   --my: 50%;
+  isolation: isolate;
   background:
     radial-gradient(ellipse 80% 60% at 70% 30%, rgba(201,168,76,0.14) 0%, transparent 55%),
     radial-gradient(ellipse 50% 40% at 15% 75%, rgba(160,120,48,0.08) 0%, transparent 50%),
@@ -514,6 +515,64 @@ body {
   }
   .hero-scene-inner {
     transform: none !important;
+  }
+}
+
+/* Hero model video — emerges from center gap, walks toward camera */
+.hero-model-wrap {
+  --model-scale: 0.76;
+  position: absolute;
+  z-index: 5;
+  bottom: 0;
+  left: 50%;
+  width: min(36vw, 400px);
+  height: min(92vh, 880px);
+  transform: translateX(calc(-50% + 10vw)) scale(var(--model-scale));
+  transform-origin: center bottom;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.hero-model-wrap.hero-model-ready {
+  opacity: 1;
+}
+
+.hero-model-wrap.hero-model-front {
+  z-index: 22;
+}
+
+.hero-model-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  display: block;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.45));
+}
+
+/* Fallback when browser uses MP4 (no alpha channel) */
+.hero-model-blend .hero-model-video {
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.45)) contrast(1.05);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+}
+
+@media (max-width: 1023px) {
+  .hero-model-wrap {
+    width: min(52vw, 300px);
+    height: min(72vh, 620px);
+    transform: translateX(-50%) scale(var(--model-scale));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-model-wrap {
+    display: none;
   }
 }
 

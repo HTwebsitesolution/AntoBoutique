@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Instagram, ChevronDown, ArrowRight } from 'lucide-react';
+import HeroModelVideo from './HeroModelVideo';
 
 const INSTAGRAM = 'https://www.instagram.com/anto_shoes_bag_boutique_/';
 
@@ -114,7 +115,10 @@ export default function HeroSection() {
       {/* Perspective grid floor */}
       <div className="hero-grid-floor" aria-hidden="true" />
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 pt-28 pb-24 lg:pt-32 lg:pb-28">
+      {/* Model walks forward from the center gap (behind → in front of content) */}
+      <HeroModelVideo reducedMotion={reducedMotion} />
+
+      <div className="hero-content relative z-10 w-full max-w-7xl mx-auto px-6 pt-28 pb-24 lg:pt-32 lg:pb-28">
         <div className="grid lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-8 items-center min-h-[calc(100vh-8rem)]">
 
           {/* Copy */}
