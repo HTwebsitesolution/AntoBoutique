@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import { Instagram, Phone, ShoppingBag, ChevronDown, Menu, X, MapPin, Star, ArrowRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Instagram, Phone, ShoppingBag, Menu, X, MapPin, Star, ArrowRight } from 'lucide-react';
+import HeroSection from './components/HeroSection';
 
 const INSTAGRAM = 'https://www.instagram.com/anto_shoes_bag_boutique_/';
 const PHONE = '0793085460';
@@ -119,7 +120,6 @@ export default function App() {
   const [navOpen, setNavOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState('All');
   const [scrolled, setScrolled] = useState(false);
-  const heroRef = useRef<HTMLDivElement>(null);
 
   useReveal(activeCategory);
 
@@ -127,22 +127,6 @@ export default function App() {
     const onScroll = () => setScrolled(window.scrollY > 60);
     window.addEventListener('scroll', onScroll);
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  // Parallax for hero orbs
-  useEffect(() => {
-    const hero = heroRef.current;
-    if (!hero) return;
-    const onMove = (e: MouseEvent) => {
-      const { clientX, clientY, currentTarget } = e;
-      const { width, height } = (currentTarget as HTMLElement).getBoundingClientRect();
-      const x = (clientX / width - 0.5) * 30;
-      const y = (clientY / height - 0.5) * 20;
-      hero.style.setProperty('--tx', `${x}px`);
-      hero.style.setProperty('--ty', `${y}px`);
-    };
-    document.addEventListener('mousemove', onMove);
-    return () => document.removeEventListener('mousemove', onMove);
   }, []);
 
   const filtered = activeCategory === 'All'
@@ -232,96 +216,7 @@ export default function App() {
         </div>
       </nav>
 
-      {/* ── HERO ── */}
-      <section id="hero" ref={heroRef} className="relative min-h-screen hero-bg flex flex-col items-center justify-center overflow-hidden">
-        {/* Orbs */}
-        <div
-          className="absolute w-[600px] h-[600px] rounded-full pointer-events-none"
-          style={{
-            background: 'radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%)',
-            top: '10%',
-            right: '-10%',
-            transform: 'translate(var(--tx, 0), var(--ty, 0))',
-            transition: 'transform 0.3s ease',
-          }}
-        />
-        <div
-          className="absolute w-[400px] h-[400px] rounded-full pointer-events-none"
-          style={{
-            background: 'radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%)',
-            bottom: '5%',
-            left: '-5%',
-            transform: 'translate(calc(var(--tx, 0) * -0.5), calc(var(--ty, 0) * -0.5))',
-            transition: 'transform 0.3s ease',
-          }}
-        />
-
-        {/* Grid lines */}
-        <div className="absolute inset-0 opacity-5" style={{
-          backgroundImage: 'linear-gradient(rgba(201,168,76,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,76,0.5) 1px, transparent 1px)',
-          backgroundSize: '80px 80px',
-        }} />
-
-        <div className="relative z-10 text-center px-6 max-w-5xl mx-auto">
-          {/* Pre-headline */}
-          <div className="flex items-center justify-center gap-4 mb-8">
-            <div className="gold-divider w-16" />
-            <span className="text-xs tracking-[0.4em] uppercase text-[#c9a84c]">Rwanda's Premier Boutique</span>
-            <div className="gold-divider w-16" />
-          </div>
-
-          {/* Main headline */}
-          <h1 className="font-serif font-light leading-none mb-6">
-            <span className="block text-[clamp(3rem,10vw,8rem)] text-[#faf6f0] tracking-tight">
-              Wear Your
-            </span>
-            <span className="block text-[clamp(3rem,10vw,8rem)] gold-shimmer tracking-tight italic">
-              Confidence
-            </span>
-          </h1>
-
-          <p className="text-[#9a8e85] text-sm md:text-base tracking-widest max-w-xl mx-auto mb-12 leading-relaxed">
-            Curated shoes, handbags & fashion for the woman who commands every room she walks into.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href="#collection"
-              className="group flex items-center gap-3 bg-[#c9a84c] text-[#0a0a0a] px-8 py-4 text-xs tracking-[0.3em] uppercase font-medium hover:bg-[#e8c97a] transition-all duration-300 hover:shadow-[0_0_30px_rgba(201,168,76,0.4)]"
-            >
-              Explore Collection
-              <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-            </a>
-            <a
-              href={INSTAGRAM}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 border border-[#faf6f0]/20 text-[#faf6f0] px-8 py-4 text-xs tracking-[0.3em] uppercase hover:border-[#c9a84c] hover:text-[#c9a84c] transition-all duration-300"
-            >
-              <Instagram size={14} />
-              Follow on Instagram
-            </a>
-          </div>
-        </div>
-
-        {/* Scroll cue */}
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[#9a8e85]">
-          <span className="text-[10px] tracking-[0.4em] uppercase">Scroll</span>
-          <ChevronDown size={16} className="animate-bounce text-[#c9a84c]" />
-        </div>
-
-        {/* Hero image collage — 3D floating cards */}
-        <div className="hidden lg:block absolute right-8 top-1/2 -translate-y-1/2 w-64">
-          <div className="card-3d float-anim relative">
-            <div className="w-48 h-64 overflow-hidden border border-[#c9a84c]/20 gold-glow ml-auto">
-              <img src="/images/bags.png" alt="Boutique" className="w-full h-full object-cover" />
-            </div>
-            <div className="absolute -bottom-8 -left-8 w-36 h-48 overflow-hidden border border-[#c9a84c]/30" style={{ animationDelay: '1.5s' }}>
-              <img src="/images/shoes.png" alt="Shoes" className="w-full h-full object-cover" />
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroSection />
 
       {/* ── MARQUEE ── */}
       <div className="bg-[#c9a84c] py-3 overflow-hidden">
