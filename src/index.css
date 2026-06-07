@@ -523,7 +523,7 @@ body {
   --model-scale: 0.76;
   position: absolute;
   z-index: 5;
-  bottom: 0;
+  bottom: 4vh;
   left: 50%;
   width: min(36vw, 400px);
   height: min(92vh, 880px);
@@ -560,6 +560,12 @@ body {
 .hero-content {
   position: relative;
   z-index: 10;
+}
+
+@media (min-width: 1024px) {
+  .hero-product-stage {
+    transform: translateX(10%);
+  }
 }
 
 @media (max-width: 1023px) {

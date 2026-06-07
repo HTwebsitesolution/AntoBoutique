@@ -10,7 +10,7 @@ const heroCards = [
     alt: 'Saint Laurent slingback heels',
     label: 'Shoes',
     depth: 120,
-    x: '-55%',
+    x: '-18%',
     y: '-8%',
     rotate: -12,
     delay: '0s',
@@ -20,7 +20,7 @@ const heroCards = [
     alt: 'Signature leather tote',
     label: 'Bags',
     depth: 80,
-    x: '45%',
+    x: '82%',
     y: '-18%',
     rotate: 8,
     delay: '0.15s',
@@ -30,7 +30,7 @@ const heroCards = [
     alt: 'Lace evening set',
     label: 'Clothing',
     depth: 160,
-    x: '8%',
+    x: '42%',
     y: '22%',
     rotate: -4,
     delay: '0.3s',
@@ -40,7 +40,7 @@ const heroCards = [
     alt: 'Crystal bow sandals with bag',
     label: 'Accessories',
     depth: 60,
-    x: '-38%',
+    x: '5%',
     y: '28%',
     rotate: 14,
     delay: '0.45s',
@@ -91,7 +91,7 @@ export default function HeroSection() {
     <section
       id="hero"
       ref={sectionRef}
-      className="hero-section relative min-h-screen overflow-hidden flex items-center"
+      className="hero-section relative min-h-screen overflow-hidden flex items-start"
     >
       {/* Aurora layers */}
       <div className="hero-aurora hero-aurora-1" aria-hidden="true" />
@@ -118,8 +118,8 @@ export default function HeroSection() {
       {/* Model walks forward from the center gap (behind → in front of content) */}
       <HeroModelVideo reducedMotion={reducedMotion} />
 
-      <div className="hero-content relative z-10 w-full max-w-7xl mx-auto px-6 pt-28 pb-24 lg:pt-32 lg:pb-28">
-        <div className="grid lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-8 items-center min-h-[calc(100vh-8rem)]">
+      <div className="hero-content relative z-10 w-full max-w-7xl mx-auto px-6 pt-24 pb-16 lg:pt-28 lg:pb-20">
+        <div className="grid lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-8 items-center min-h-[calc(100vh-10rem)]">
 
           {/* Copy */}
           <div className="text-center lg:text-left order-2 lg:order-1">
@@ -180,7 +180,7 @@ export default function HeroSection() {
           </div>
 
           {/* 3D product stage */}
-          <div className="order-1 lg:order-2 flex justify-center lg:justify-end">
+          <div className="hero-product-stage order-1 lg:order-2 flex justify-center lg:justify-end">
             <div
               ref={sceneRef}
               className={`hero-scene ${loaded ? 'hero-scene-visible' : ''}`}
